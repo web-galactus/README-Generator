@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>README Generator</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent: #3b82f6;
+            --accent-hover: #2563eb;
+            --border-color: #334155;
+            --success: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 3rem 1rem;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+            display: grid;
+            gap: 2rem;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 2.5rem;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .header h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-main);
+            letter-spacing: -0.025em;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 1rem; /* Slightly larger for easier mobile tapping */
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            color: var(--text-main);
+            font-size: 1rem;
+            transition: all 0.2s ease;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.25);
+        }
+
+        input::placeholder {
+            color: #475569;
+        }
+
+        button.submit-btn {
+            width: 100%;
+            padding: 1rem;
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+            margin-top: 0.5rem;
+        }
+
+        button.submit-btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        button.submit-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Generated Result Styles */
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .result-header h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+        }
+
+        .copy-btn {
+            padding: 0.6rem 1rem;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .copy-btn:hover {
+            background-color: var(--border-color);
+        }
+
+        .copy-btn.copied {
+            background-color: var(--success);
+            border-color: var(--success);
+            color: white;
+        }
+
+        pre {
+            background-color: #0b1120;
+            padding: 1.25rem;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-family: 'Fira Code', 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: #e2e8f0;
+        }
+
+        /* --- MOBILE MEDIA QUERIES --- */
+        @media (max-width: 600px) {
+            body {
+                padding: 1.5rem 1rem; /* Reduce outer padding */
+            }
+
+            .container {
+                gap: 1.5rem;
+            }
+
+            .card {
+                padding: 1.5rem 1.25rem; /* Reclaim horizontal space inside the card */
+            }
+
+            .header {
+                margin-bottom: 2rem;
+            }
+
+            .header h1 {
+                font-size: 1.6rem; /* Scale down title */
+            }
+
+            .header p {
+                font-size: 0.95rem;
+            }
+
+            .result-header {
+                flex-direction: column; /* Stack header and button on phones */
+                align-items: stretch; /* Make button full width */
+                gap: 1rem;
+            }
+
+            .result-header h2 {
+                text-align: center;
+            }
+            
+            .copy-btn {
+                width: 100%;
+                padding: 0.75rem 1rem; /* Larger touch target for mobile */
+            }
+            
+            pre {
+                font-size: 0.85rem; /* Slightly smaller text for code blocks on mobile */
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Input Form Card -->
+        <div class="card">
+            <div class="header">
+                <h1>README Generator</h1>
+                <p>Scaffold professional documentation instantly</p>
+            </div>
+            
+            <form action="/" method="POST">
+                <div class="form-group">
+                    <label for="name">Project Title *</label>
+                    <input type="text" id="name" name="name" placeholder="e.g., Bridge Real Estate CRM" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="stack">Tech Stack *</label>
+                    <input type="text" id="stack" name="stack" placeholder="e.g., Python, Flask, HTML, CSS, MySQL" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="key">Key Features</label>
+                    <input type="text" id="key" name="key" placeholder="e.g., Secure User Authentication, Data Analytics" required>
+                </div>
+                
+                <button type="submit" class="submit-btn">Generate README</button>
+            </form>
+        </div>
+
+        <!-- Rendered Result Card -->
+        {% if readme %}
+        <div class="card" id="resultCard">
+            <div class="result-header">
+                <h2>Generated Output</h2>
+                <button class="copy-btn" id="copyBtn" onclick="copyReadme()">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                    </svg>
+                    <span>Copy Markdown</span>
+                </button>
+            </div>
+            
+            <pre id="readmeContent">{{ readme }}</pre>
+        </div>
+        
+        <!-- Smooth scroll to the result once it generates -->
+        <script>
+            // Slight delay ensures the DOM is fully rendered before scrolling on mobile
+            setTimeout(() => {
+                document.getElementById('resultCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        </script>
+        {% endif %}
+    </div>
+
+    <!-- Copy to Clipboard Logic -->
+    <script>
+        function copyReadme() {
+            const content = document.getElementById('readmeContent').innerText;
+            const btn = document.getElementById('copyBtn');
+            const span = btn.querySelector('span');
+            
+            navigator.clipboard.writeText(content).then(() => {
+                // Visual feedback state
+                btn.classList.add('copied');
+                span.innerText = 'Copied!';
+                btn.querySelector('svg').innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>';
+                
+                // Reset state after 2.5 seconds
+                setTimeout(() => {
+                    btn.classList.remove('copied');
+                    span.innerText = 'Copy Markdown';
+                    btn.querySelector('svg').innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>';
+                }, 2500);
+            }).catch(err => {
+                console.error('Failed to copy text: ', err);
+                alert('Clipboard access denied or failed.');
+            });
+        }
+    </script>
+</body>
+</html>
